@@ -6,5 +6,4 @@ import org.springframework.stereotype.Repository; // Used in the creation of rep
 
 @Repository
 public interface SearchHistoryRepo extends JpaRepository<SearchObject, Long> {
-	@Override Optional<SearchObject> findById(Long id);
 }

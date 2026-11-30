@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Map search | OWL Marketplace</title>
+</head>
+<body style="background-color:#a1d6f7;">
+<div data-th-replace="common/header :: header"></div>
+<main class="container text-center">
+    <h1>Find an address on a map</h1>
+    <form method="post" data-th-action="@{/maps}">
+        <label for="address">Street address or place</label><br>
+        <input id="address" name="query" type="text" required maxlength="250" size="45"
+               data-th-value="${query}" placeholder="Street, city, state"><br><br>
+        <button class="btn btn-primary" name="view" value="google">Open in Google Maps</button>
+        <fieldset data-th-if="${bingEnabled}" class="my-3">
+            <legend>Bing imagery</legend>
+            <label for="zoom">Zoom level</label>
+            <input id="zoom" name="zoom" type="number" min="0" max="20" data-th-value="${zoom}"><br><br>
+            <button class="btn btn-secondary" name="view" value="aerial">Show aerial map</button>
+            <button class="btn btn-secondary" name="view" value="streetside">Show Streetside image</button>
+        </fieldset>
+    </form>
+    <p role="alert" data-th-if="${mapError}" data-th-text="${mapError}"></p>
+    <figure data-th-if="${image}">
+        <img width="450" height="300" style="max-width:100%;height:auto"
+             data-th-src="${image}" data-th-alt="|${caption} for ${query}|">
+        <figcaption data-th-text="|${caption} for ${query}|"></figcaption>
+    </figure>
+</main>
+<div data-th-replace="common/footer :: footer"></div>
+</body>
+</html>

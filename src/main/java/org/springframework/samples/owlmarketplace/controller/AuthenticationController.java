@@ -112,14 +112,6 @@ public class AuthenticationController {
 		return "loved_property_list";
 	}
 
-	@GetMapping("/showBingMapsSearch")
-	public String showBingMapsSearch(Model model) {
-		Customer customer = new Customer();
-		// To use customer object for login authentication
-		model.addAttribute("customer", customer);
-		return "bing_maps_search";
-	}
-
 	@GetMapping("/showPrivacyPolicy")
 	public String showPrivacyPolicy(Model model) {
 		Customer customer = getCurrentCustomer();
