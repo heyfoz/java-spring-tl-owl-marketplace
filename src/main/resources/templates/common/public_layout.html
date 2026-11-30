@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<body>
+<header class="masthead" data-th-fragment="nav">
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="frame nav-row">
+        <a class="wordmark" data-th-href="@{/}"><img alt="" width="38" height="40" data-th-src="@{/images/owl-mark.svg}">OWL Marketplace</a>
+        <nav aria-label="Main navigation">
+            <a data-th-href="@{/maps}">Map search</a>
+            <a data-th-href="@{/showCustomerLoginForm}">Log in</a>
+            <a class="join" data-th-href="@{/showCustomerSignUpForm}">Sign up</a>
+        </nav>
+    </div>
+</header>
+<footer class="site-foot" data-th-fragment="foot">
+    <div class="frame foot-row"><span>On the Web Listing Marketplace</span>
+        <a data-th-href="@{/showPrivacyPolicy}">Privacy policy</a>
+    </div>
+</footer>
+</body>
+</html>

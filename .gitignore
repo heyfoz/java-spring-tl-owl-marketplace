@@ -20,3 +20,8 @@ _site/
 .env
 .env.*
 !.env.example
+
+# Local Python environment for the optional desktop credential helper.
+.venv/
+__pycache__/
+!src/main/resources/static/styles/owl.css

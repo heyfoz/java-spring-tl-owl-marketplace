@@ -6,6 +6,7 @@ import javax.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.samples.owlmarketplace.service.BingMaps;
+import org.springframework.samples.owlmarketplace.service.GoogleGeocoding;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,13 +21,21 @@ public class MapController {
 
 	private final BingMaps bing;
 
-	public MapController(BingMaps bing) {
+	private final GoogleGeocoding google;
+
+	public MapController(BingMaps bing, GoogleGeocoding google) {
+		this.google = google;
 		this.bing = bing;
 	}
 
 	@ModelAttribute("bingEnabled")
 	boolean bingEnabled() {
 		return this.bing.isConfigured();
+	}
+
+	@ModelAttribute("googleEnabled")
+	boolean googleEnabled() {
+		return this.google.isConfigured();
 	}
 
 	@GetMapping({ "/maps", "/showBingMapsSearch" })
@@ -53,6 +62,10 @@ public class MapController {
 				response.setStatus(HttpStatus.SEE_OTHER.value());
 				response.setHeader(HttpHeaders.LOCATION, url);
 				return null;
+			}
+			if ("lookup".equals(view)) {
+				model.addAttribute("matches", this.google.lookup(address));
+				return "map_search";
 			}
 			byte[] image = this.bing.image(view, address, zoom);
 			model.addAttribute("image", "data:image/jpeg;base64," + Base64.getEncoder().encodeToString(image));

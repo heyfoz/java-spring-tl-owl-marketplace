@@ -1,50 +1,32 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="https://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>OWL Marketplace - Home</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css"
-          rel="stylesheet" integrity="sha384-wEmeIV1mKuiNpC+IOBjI7aAzPcEZeedi5yW5f2yOq55WWLwNGmvvx4Um1vskeMj0"
-          crossorigin="anonymous">
-    <link data-th-href="@{/styles/ist440w.css}" rel="stylesheet">
-    <link data-th-href="@{/styles/style1.css}" rel="stylesheet">
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OWL Marketplace | Property search</title>
+    <link rel="icon" type="image/svg+xml" data-th-href="@{/images/owl-mark.svg}">
+    <link rel="stylesheet" data-th-href="@{/styles/owl.css}">
 </head>
-<body style="background-color:#a1d6f7;">
-<div data-th-replace="common/header :: header"></div>
-
-<!--<div style="display: flex; justify-content: center;">-->
-<!--</div>-->
-<div id="container" class="container text-center">
-  <h1>On the Web Listing (OWL) Marketplace</h1>
-  <h2 style="font-size:24px">By PSU IST 440W Group 7 - Summer 2022</h2>
-  <br><p></p> <!-- Spacing -->
-  <div>
-      <span style="font-size:16px">
-        <span style="font-style:italic;font-weight:650">
-          On the Web Listing (OWL) Marketplace</span>
-      was created as a capstone project for Pennsylvania<br>
-      State University's Information Sciences and Technology Integration and Problem Solving<br>
-      undergraduate course. This property listing  application project was expanded upon by <br>
-      Forrest Moulin, who integrated an Azure MySQL Database for flexible server, an Azure Web <br>
-      App Service, and Bing Maps API. Furthermore, OWL Marketplace is a fictitious, non-profit <br>
-      organization, and the application code is open-source, provided under the MIT License.
-      <br><br>
-     </span>
-  </div>
-
-  <a class = "a" data-th-href="@{/showCustomerLoginForm}">Log In</a><br>
-  <a class = "a" data-th-href="@{/showCustomerSignUpForm}">Sign Up</a><br>
-  <a class = "a" data-th-href="@{/maps}">Find an address on a map</a>
-</div>
-
-
-
-<div data-th-replace="common/footer :: footer"></div>
+<body>
+<header data-th-replace="common/public_layout :: nav"></header>
+<main id="main" class="frame">
+    <section class="home-hero">
+        <div class="hero-copy">
+            <p class="eyebrow">Property search</p>
+            <h1>Start with<br>an address.</h1>
+            <p class="intro">Find a property on the map, get directions, or log in to revisit your saved listings.</p>
+            <div class="actions"><a class="button primary" data-th-href="@{/maps}">Find an address <span aria-hidden="true">→</span></a>
+                <a class="text-link" data-th-href="@{/showCustomerLoginForm}">View saved listings</a></div>
+        </div>
+        <img class="house-photo" data-th-src="@{/images/neighborhood.webp}" width="1536" height="1024"
+             alt="Tree-lined sidewalk and houses with deep front porches">
+    </section>
+    <section class="project-note" aria-labelledby="project-title">
+        <div><p class="eyebrow">Penn State · IST 440W</p><h2 id="project-title">About the project</h2></div>
+        <div><p>Forrest Moulin adapted OWL Marketplace from the summer 2022 capstone he built with Jose Casiano and Philip Canzian.
+            This edition updates the map search and the public interface of the original property listing application.</p>
+            <a class="text-link" href="https://github.com/heyfoz/java-spring-tl-owl-marketplace/tree/master/docs/capstone">Original report and presentation <span aria-hidden="true">↗</span></a></div>
+    </section>
+</main>
+<footer data-th-replace="common/public_layout :: foot"></footer>
 </body>
 </html>
-<!-- MISC CODE USED DURING DEVELOPMENT/TESTING-->
-<!--<div class="container text-center">-->
-<!--    <p style="font-size:18px">-->
-<!--        <br>Software Engineered by Forrest Moulin, Philip Canzian, and Jose Casiano<br>-->
-<!--    </p>-->
-<!--</div>-->
