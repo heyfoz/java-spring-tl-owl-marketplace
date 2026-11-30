@@ -6,7 +6,7 @@ On the Web Listing (OWL) Marketplace is a Java property-listing application with
 
 ## Run locally
 
-Install a Java 17 JDK and run the following command from the repository root. The `local` Spring profile starts a temporary H2 database in MySQL compatibility mode. Accounts and saved listings in this profile last for the lifetime of the process.
+Install a Java 17 JDK and run the following command from the repository root. The `local` Spring profile defaults to a temporary H2 database in MySQL compatibility mode. With H2, accounts and saved listings last for the lifetime of the process. Use a shell without production `SPRING_DATASOURCE_*` overrides for this demo.
 
 | Platform | Start OWL |
 | --- | --- |
